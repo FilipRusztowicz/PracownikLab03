@@ -1,39 +1,25 @@
 package org.example;
 
-public class Pracownik {
-    private int id;
-    private static int nastepnyId = 1;
-    private String nazwisko="Domyślny";
+import java.util.Random;
+import java.util.random.RandomGenerator;
+
+public class Pracownik extends Osoba {
     private double pensja;
 
-
-    {
-        this.id = przyznajId();
-    }
-
-    private static int przyznajId() {
-        int r = nastepnyId;
-        nastepnyId++;
-        return r;
-    }
-
     public Pracownik(String nazwisko, double pensja) {
-
-        this.nazwisko = nazwisko;
+        super(nazwisko);
         this.pensja = pensja;
     }
 
     public Pracownik() {
-        this.nazwisko="Domyślny";
-        this.pensja=0;
-        this.id=przyznajId();
+        super();
+        this.pensja = 0;
     }
 
     public Pracownik(double pensja) {
-        this("Domyślny", pensja);
+        super();
+        this.pensja = pensja;
     }
-
-   
 
     public void setNazwisko(String nazwisko) {
         this.nazwisko = nazwisko;
@@ -47,13 +33,6 @@ public class Pracownik {
         return this.pensja;
     }
 
-    public int getId() {
-        return this.id;
-    }
-    public void setId(int id) {
-        this.id = id;
-    }
-
     public void setPensja(double pensja) {
         this.pensja = pensja;
     }
@@ -64,6 +43,11 @@ public class Pracownik {
 
     @Override
     public String toString() {
-        return "Pracownik [id=" + this.id + ", nazwisko=" + this.nazwisko + ", pensja=" + this.pensja + "]";
+        return super.toString() + " Pracownik [pensja=" + this.pensja + "]";
+    }
+
+    @Override
+    public String getOpis() {
+        return "Pracownik z pensją: " + getPensja();
     }
 }
